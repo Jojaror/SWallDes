@@ -7,8 +7,6 @@
 
 
 #include "SettingModel.hpp"
-#include "Base.hpp"
-#include <sstream>
 
 SettingModel::SettingModel(Base& database) : db_(database) {}
 
@@ -26,14 +24,40 @@ AppSettings SettingModel::LoadSettings() {
         }
 
         // Sobrescribimos los valores por defecto si existen en la BD.
-        if (settings_map.count("theme")) {
-            settings.theme = settings_map.at("theme");
-        }
-        if (settings_map.count("units")) {
-            settings.units = settings_map.at("units");
-        }
-        // ... aquí buscarías más configuraciones
+        // Definir valores por defecto centralizados y mapear setters para evitar múltiples ifs.
+        std::unordered_map<std::string, std::string> defaults = {
+            {"theme", "Dark"},
+            {"units", "SI"},
+            {"company", "SWALLDARE"},
+            {"client", "N/A"},
+            {"number", "P0012601"},
+            {"revision", "1"},
+            {"engineer", "SWALLDARE"},
+            {"supervisor", "SWALLDARE"},
+            {"code", "NSR-10"},
+            {"description", "N/A"}
+        };
 
+        std::unordered_map<std::string, std::function<void(const std::string&)>> setters = {
+            {"theme",    [&](const std::string& v){ settings.theme = v; }},
+            {"units",    [&](const std::string& v){ settings.units = v; }},
+            {"company",  [&](const std::string& v){ settings.company = v; }},
+            {"client",   [&](const std::string& v){ settings.client = v; }},
+            {"number",   [&](const std::string& v){ settings.number = v; }},
+            {"revision", [&](const std::string& v){ settings.revision = v; }},
+            {"engineer", [&](const std::string& v){ settings.engineer = v; }},
+            {"supervisor",[&](const std::string& v){ settings.supervisor = v; }},
+            {"code",     [&](const std::string& v){ settings.code = v; }},
+            {"description", [&](const std::string& v){ settings.description = v; }}
+        };
+
+        for (const auto& kv : defaults) {
+            const std::string& key = kv.first;
+            const std::string value = settings_map.count(key) ? settings_map.at(key) : kv.second;
+            auto it = setters.find(key);
+            if (it != setters.end()) it->second(value);
+        }
+        // ...
     } catch (const std::runtime_error& e) {
         std::cerr << "Error en SettingsModel::LoadSettings: " << e.what() << ". Usando configuraciones por defecto." << std::endl;
     }
@@ -46,7 +70,15 @@ void SettingModel::SaveSettings(const AppSettings& settings) {
         db_.ExecuteStatement("BEGIN TRANSACTION;");
         SetValue("theme", settings.theme);
         SetValue("units", settings.units);
-        // ... aquí guardarías más configuraciones
+        SetValue("company", settings.company);
+        SetValue("client", settings.client);
+        SetValue("number", settings.number);
+        SetValue("revision", settings.revision);
+        SetValue("engineer", settings.engineer);
+        SetValue("supervisor", settings.supervisor);
+        SetValue("code", settings.code);
+        SetValue("description", settings.description);
+        // ...
         db_.ExecuteStatement("COMMIT;");
     } catch (const std::runtime_error& e) {
         std::cerr << "Error en SettingsModel::SaveSettings: " << e.what() << std::endl;

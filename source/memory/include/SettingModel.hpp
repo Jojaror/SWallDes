@@ -9,14 +9,27 @@
 #pragma once
 #include <string>
 #include <map>
+#include <unordered_map>
+#include <functional>
+#include "Base.hpp"
+#include <sstream>
 
 class Base;
 
 // Un struct para mantener las configuraciones cargadas en memoria.
+// Valores por defecto
 struct AppSettings {
-    std::string theme = "Dark"; // Valor por defecto
-    std::string units = "Metric"; // Valor por defecto
-    // ... puedes añadir más configuraciones aquí
+    std::string theme = "";
+    std::string units = "";
+    std::string company = "";
+    std::string client = "";
+    std::string number = "";
+    std::string revision = "";
+    std::string engineer = "";
+    std::string supervisor = "";
+    std::string code = "";
+    std::string description = "";
+    // ...
 };
 
 class SettingModel {

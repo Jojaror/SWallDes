@@ -7,17 +7,17 @@
 
 #include "MyInput.hpp"
 
-void MyInput::RightInputText(const std::string& title, std::string& project_info,
+void MyInput::RightInputText(const std::string& title, std::string& str,
   int spacing, int width) {
 
   ImGui::Text(title.c_str());
   ImGui::SameLine(spacing);
   std::string object_title = "##" + title;
   char buffer[256];
-  strncpy(buffer, project_info.c_str(), sizeof(buffer));
+  strncpy(buffer, str.c_str(), sizeof(buffer));
   if (width != 0) ImGui::SetNextItemWidth(width);
   if (ImGui::InputText(object_title.c_str(), buffer, sizeof(buffer))) {
-    project_info = buffer;
+    str = buffer;
   }
 }
 

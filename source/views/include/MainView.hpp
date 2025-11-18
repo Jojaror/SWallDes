@@ -16,7 +16,7 @@
 class MainView {
 
 public:
-  void Window(bool& show_plan, bool& show_model);
+  void Window(bool& show_plan, bool& show_model, bool& show_new);
   void UpdateCurrent();
 public:
   MainView();
@@ -26,7 +26,7 @@ private:
   void MenuFile();
   void Report();
   void SetReport();
-  void File();
+  void File(bool& show_new);
   void Design();
   void Main();
   void Assistance();

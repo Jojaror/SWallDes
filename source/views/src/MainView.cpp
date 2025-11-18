@@ -19,10 +19,10 @@ void MainView::UpdateCurrent() {
   //client_ = project_memory_s_.GetCurrentClient();
 }
 
-void MainView::Window(bool& show_plan, bool& show_model) {
+void MainView::Window(bool& show_plan, bool& show_model, bool& show_new) {
 
   MenuBar();
-  File();
+  File(show_new);
   Main();
   Design();
   Assistance();
@@ -52,7 +52,7 @@ void MainView::MenuFile() {
   }
 }
 
-void MainView::File() {
+void MainView::File(bool& show_new) {
 
   ImGui::Begin("##File", nullptr,
     ImGuiWindowFlags_NoTitleBar |
@@ -61,7 +61,7 @@ void MainView::File() {
     ImGuiWindowFlags_NoCollapse);
     ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0, 0, 0, 0));
       if (ImGui::InvisibleButton("##hidden_new", ImVec2(button_width_, button_height_))) {
-        //show_new = true;
+        show_new = true;
       }
     ImGui::PopStyleColor();
     ImGui::SameLine(8);

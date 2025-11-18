@@ -22,14 +22,14 @@ static inline Log& log_s_ = Log::GetLog();
 int main(int argc, char* argv[]) {
     
     ApplicationContext app_context;
-    MyApp swalldes;
+    MyApp swalldare;
     try {
         app_context.Initialize();
     } catch (const std::exception& e) {
         log_s_.LogError("Application context couldn't initialize: " + std::string(e.what()));
         exit(EXIT_FAILURE);
     }
-    swalldes.Run(app_context);
+    swalldare.Run(app_context);
     log_s_.LogInfo("Application shutting down.");
     exit(EXIT_SUCCESS);
 }

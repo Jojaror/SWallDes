@@ -13,7 +13,7 @@
 class MyInput {
 
 public:
-  static void RightInputText(const std::string& title, std::string& project_info, 
+  static void RightInputText(const std::string& title, std::string& str, 
     int spacing, int width = 0);
   static void InputText(const std::string& title, std::string& str);
   std::string TrimTrailingZeros(const std::string& str);

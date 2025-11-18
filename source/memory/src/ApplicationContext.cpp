@@ -22,9 +22,9 @@ void ApplicationContext::Initialize() {
     settings_schema.Up("./resource/migration/setting");
 
     // 2. Cargar las configuraciones en memoria
-    current_setting_ = setting_model_.LoadSettings();
-    std::cout << "Configuraciones cargadas (Tema: " << current_setting_.theme 
-              << ", Unidades: " << current_setting_.units << ")\n";
+    current_setting = setting_model_.LoadSettings();
+    std::cout << "Configuraciones cargadas (Tema: " << current_setting.theme 
+              << ", Unidades: " << current_setting.units << ")\n";
 
     // 3. Inicializar y migrar la base de datos del catálogo
     catalog_db_.ConnectOpen("./resource/data/catalog.db");
@@ -106,12 +106,12 @@ AppModels* ApplicationContext::GetCurrentProjectModels() {
 }
 
 const AppSettings& ApplicationContext::GetSettings() const {
-    return current_setting_;
+    return current_setting;
 }
 
 void ApplicationContext::UpdateSettings(const AppSettings& new_settings) {
     setting_model_.SaveSettings(new_settings);
-    current_setting_ = new_settings; // Actualizamos la copia en memoria
-    std::cout << "Configuraciones guardadas (Tema: " << current_setting_.theme 
-              << ", Unidades: " << current_setting_.units << ")\n";
+    current_setting = new_settings; // Actualizamos la copia en memoria
+    std::cout << "Configuraciones guardadas (Tema: " << current_setting.theme 
+              << ", Unidades: " << current_setting.units << ")\n";
 }

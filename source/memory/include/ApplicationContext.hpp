@@ -30,7 +30,8 @@ public:
     AppModels* GetCurrentProjectModels();
     const AppSettings& GetSettings() const; // Obtener config actual
     void UpdateSettings(const AppSettings& new_settings); // Guardar nueva config
-
+public:
+    AppSettings current_setting;
 private:
     static const uint32_t APP_ID = 0x5341524F; 
 
@@ -43,7 +44,4 @@ private:
     CatalogModel catalog_model_;
     SettingModel setting_model_;
     std::unique_ptr<AppModels> project_models_;
-
-    // Mantenemos las configuraciones actuales en memoria
-    AppSettings current_setting_;
 };

@@ -8,7 +8,7 @@
 #include "MyApp.hpp"
 
 MyApp::MyApp()
-: width_(1280), height_(720), title_("SWALLDES - Shear Wall Design"), window_(nullptr), 
+: width_(1280), height_(720), title_("SWALLDARE - Shear Wall Design & Report"), window_(nullptr), 
   aspect_((float)width_ / (float)height_), current_frame_(0.0f),
   last_frame_(0.0f), delta_frame_(0.0f) {
 

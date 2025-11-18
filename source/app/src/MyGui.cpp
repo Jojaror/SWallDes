@@ -13,7 +13,7 @@ MyGui::MyGui()
   icon_font_("resource/font/fa-solid-900.ttf"),
   second_font_("resource/font/SHOWG.ttf"),
   base_font_size_(20.0f), icon_font_size_(30.0f), second_font_size_(20.0f),
-  show_plan_(true), show_model_(true) 
+  show_plan_(true), show_model_(true), show_new_(false) 
 {}
 
 MyGui::~MyGui() {
@@ -128,9 +128,10 @@ void MyGui::Display(float delta_frame, GLFWwindow* window, ApplicationContext& a
 }
 
 void MyGui::DrawGui(ApplicationContext& app_context) {
-    main_.Window(show_plan_, show_model_);
+    main_.Window(show_plan_, show_model_, show_new_);
     plan_.Window(show_plan_);
     model_.Window(show_model_);
+    new_.Window(show_new_, app_context);
 }
 
 void MyGui::LoadSetting() {

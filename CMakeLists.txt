@@ -1,10 +1,10 @@
-# SWALLDES software - Copyright (c) 2025 John J. Arroyo O. - MIT License.
+# SWALLDARE software - Copyright (c) 2025 John J. Arroyo O. - MIT License.
 # cmake -B build -S . -A x64
 # cmake --build build
 
 cmake_minimum_required(VERSION 3.21)
 
-project(SWALLDES CXX)
+project(SWALLDARE CXX)
 
 # SETTING
 set(CMAKE_CXX_STANDARD 23)

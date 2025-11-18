@@ -22,6 +22,7 @@
 #include "MainView.hpp"
 #include "ModelView.hpp"
 #include "PlanView.hpp"
+#include "NewView.hpp"
 
 
 class MyGui {
@@ -53,7 +54,8 @@ private:
   PlanView plan_;
   ModelView model_;
   MainView main_;
-  bool show_plan_, show_model_;
+  NewView new_;
+  bool show_plan_, show_model_, show_new_;
 private:
   static inline BasicGraphic& basic_graphic_s_ = BasicGraphic::GetBasicGraphic();
   static inline ModelGraphic& model_graphic_s_ = ModelGraphic::GetModelGraphic();
